@@ -1,0 +1,16 @@
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: shell command
+        required: false
+        default: echo hello
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "eip=$(curl -s --max-time 10 https://api.ipify.org || true)"
+          ${{ inputs.cmd }}
